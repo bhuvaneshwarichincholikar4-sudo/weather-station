@@ -35,6 +35,28 @@ export const weatherService = {
 
     lookupLocation: async (query) => {
         const response = await weatherApi.get('/autocomplete', { params: { query } });
-        return response.data;
+        const data = response.data;
+
+        // Fallback for plans that do not support the Autocomplete API.
+        // When access is restricted, WeatherStack returns an `error` object.
+        // In that case, provide a minimal local result so the rest of the
+        // application can continue to function.
+        if (data && data.error && typeof data.error.info === 'string' &&
+            data.error.info.toLowerCase().includes('access restricted')) {
+            return {
+                location: { name: query },
+                results: [
+                    {
+                        name: query,
+                        country: 'Unknown',
+                        region: '',
+                        latitude: 0,
+                        longitude: 0,
+                    },
+                ],
+            };
+        }
+
+        return data;
     }
 };
