@@ -1,12 +1,12 @@
 :root {
   --font-main: 'Outfit', sans-serif;
 
-  /* Premium Palette - SaaS Realistic */
-  --bg-deep: #0f172a;
-  --bg-accent: #1e293b;
-  --primary-glow: #3b82f6;
-  --secondary-glow: #8b5cf6;
-  --accent-cyan: #06b6d4;
+  /* Premium Palette - bespoke SaaS (non-default) */
+  --bg-deep: #050814;
+  --bg-accent: #111526;
+  --primary-glow: #4f6cf5;
+  --secondary-glow: #e46fdc;
+  --accent-cyan: #1fc6c5;
 
   --glass-bg: rgba(255, 255, 255, 0.03);
   --glass-border: rgba(255, 255, 255, 0.08);
@@ -26,10 +26,10 @@
 
 body {
   font-family: var(--font-main);
-  background: #0f172a;
+  background: var(--bg-deep);
   background-image:
-    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+    radial-gradient(at 4% 0%, rgba(79, 108, 245, 0.16) 0px, transparent 52%),
+    radial-gradient(at 100% 96%, rgba(228, 111, 220, 0.16) 0px, transparent 52%);
   color: var(--text-primary);
   min-height: 100vh;
   overflow: hidden;
@@ -258,6 +258,66 @@ body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
+}
+
+.forecast-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.forecast-card {
+  min-width: 140px;
+  padding: 0.9rem 1rem;
+  border-radius: 1.1rem;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.forecast-date {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--text-secondary);
+}
+
+.forecast-temp {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.forecast-meta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.location-table-wrapper {
+  max-height: 260px;
+  overflow: auto;
+}
+
+.location-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.location-table thead tr {
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.location-table th,
+.location-table td {
+  padding: 0.55rem 0.35rem;
+}
+
+.location-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .glass-card {
